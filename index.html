@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volet roulant bloqué | Demande d’intervention à Parempuyre</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #303f9f;
+            --accent: #ff5722;
+            --warning: #ff9800;
+            --success: #4caf50;
+            --bg: #f5f7fa;
+            --text: #2c3e50;
+            --light: #ecf0f1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        header {
+            background: #172640;
+            color: white;
+        }
+        header .container { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; }
+        .header-title { font-weight: 700; }
+        .header-address { color: #d3deef; font-size: 0.9rem; }
+        [id] { scroll-margin-top: 85px; }
+        .claim { padding: clamp(20px, 4vw, 46px); border-top: 4px solid #264684; }
+        .claim h1 { color: #172640; font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: 1.12; }
+        .claim-summary { max-width: 74ch; margin-top: 12px; font-size: 1.08rem; }
+        .claim h2 { display: block; margin: 22px 0 12px; padding: 0; border: 0; color: #172640; font-size: 1.35rem; }
+        .claim-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; }
+        .claim-evidence li { background: #f3f6fb; border: 1px solid #dce5f2; border-radius: 10px; padding: 16px; }
+        .claim-evidence h3 { margin: 0 0 6px; color: #21365a; font-size: 1.03rem; }
+        .claim-evidence a { display: inline-block; margin-top: 8px; margin-right: 10px; font-weight: 600; }
+        .claim-request { margin-top: 18px; padding: 14px 18px; border-left: 4px solid #264684; background: #edf2fb; border-radius: 0 8px 8px 0; }
+        .claim-reference { margin-top: 14px; }
+        .claim-checks { margin-top: 12px; }
+        .claim-checks summary { cursor: pointer; color: var(--primary); font-weight: 600; }
+        .claim-checks p { margin-top: 8px; }
+        :focus-visible { outline: 3px solid #4066aa; outline-offset: 3px; }
+        nav {
+            background: white; padding: 4px 0; margin-bottom: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav .container { display: flex; justify-content: center; gap: 4px 16px; flex-wrap: wrap; padding-block: 4px; }
+        nav a {
+            color: var(--text); text-decoration: none; font-weight: 500; padding: 8px 16px;
+            border-radius: 6px; transition: all 0.3s;
+        }
+        nav a:hover { background: var(--primary); color: white; }
+        section {
+            background: white; margin-bottom: 30px; border-radius: 12px; padding: 35px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        section h2 {
+            color: var(--primary); margin-bottom: 25px; font-size: 1.8em; padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent); display: flex; align-items: center; gap: 15px;
+        }
+        section h2 .icon { font-size: 1.2em; }
+        section h3 { color: var(--secondary); margin: 25px 0 15px 0; font-size: 1.3em; }
+        a { color: var(--primary); text-decoration: underline; }
+        a:hover { color: var(--accent); }
+        .issue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 20px; }
+        .issue-card {
+            background: linear-gradient(135deg, #ffecb3 0%, #ffe082 100%); padding: 25px;
+            border-radius: 12px; border-left: 5px solid var(--warning);
+        }
+        .issue-card:hover { transform: translateY(-5px); transition: transform 0.3s; }
+        .issue-card h4 { color: var(--primary); margin-bottom: 10px; font-size: 1.2em; }
+        .issue-card .symptom { font-size: 1.1em; margin-bottom: 10px; font-weight: 600; }
+        .issue-card .details { color: var(--text); margin-bottom: 15px; }
+        .issue-card .urgency {
+            background: var(--accent); color: white; padding: 6px 15px; border-radius: 20px;
+            font-size: 0.9em; font-weight: 600; display: inline-block;
+        }
+        .timeline { position: relative; padding-left: 50px; margin-top: 20px; }
+        .timeline::before {
+            content: ''; position: absolute; left: 25px; top: 0; bottom: 0; width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent)); border-radius: 3px;
+        }
+        .timeline-item { position: relative; margin-bottom: 30px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -50px; top: 5px; width: 20px; height: 20px;
+            background: white; border: 4px solid var(--primary); border-radius: 50%;
+            box-shadow: 0 0 0 2px white;
+        }
+        .timeline-item.important::before { background: var(--accent); border-color: var(--accent); }
+        .timeline-item .date { font-weight: 700; color: var(--primary); margin-bottom: 5px; font-size: 0.95em; }
+        .timeline-item .title { font-weight: 600; margin-bottom: 8px; font-size: 1.1em; }
+        .timeline-item .description { color: #555; margin-bottom: 10px; }
+        .evidence { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .evidence-tag {
+            padding: 4px 12px; border-radius: 15px; font-size: 0.85em; font-weight: 500;
+            text-decoration: none; display: inline-block; cursor: pointer; transition: all 0.3s;
+        }
+        .evidence-tag:hover { transform: scale(1.05); }
+        .evidence-tag.pdf { background: #ffebee; color: #c62828; }
+        .evidence-tag.pdf:hover { background: #c62828; color: white; }
+        .evidence-tag.mail { background: #e8f5e9; color: #2e7d32; }
+        .evidence-tag.mail:hover { background: #2e7d32; color: white; }
+        .evidence-tag.image { background: #fff3e0; color: #e65100; }
+        .evidence-tag.image:hover { background: #e65100; color: white; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+        .gallery-item { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .gallery-item:hover { transform: translateY(-5px); box-shadow: 0 6px 25px rgba(0,0,0,0.15); }
+        .gallery-item img { width: 100%; height: 200px; object-fit: cover; border-bottom: 3px solid var(--accent); }
+        .gallery-item .info { padding: 15px; }
+        .gallery-item .filename { font-weight: 600; color: var(--text); margin-bottom: 8px; font-size: 0.9em; }
+        .gallery-item .date { color: #777; font-size: 0.85em; }
+        .gallery-item .tags { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        .gallery-item .tag { font-size: 0.75em; padding: 3px 8px; border-radius: 10px; }
+        .tag.pdf { background: #ffebee; color: #c62828; }
+        .tag.mail { background: #e3f2fd; color: #1565c0; }
+        .tag.photo { background: #fff3e0; color: #e65100; }
+        .tag.important { background: var(--accent); color: white; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 20px; }
+        .contact-card {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e8eaf6 100%); padding: 25px;
+            border-radius: 12px; border-left: 5px solid var(--primary);
+        }
+        .contact-card h4 { color: var(--primary); margin-bottom: 15px; font-size: 1.2em; }
+        .contact-card .info { margin-bottom: 10px; }
+        .contact-card .info strong { color: var(--secondary); }
+        .contact-card .phone {
+            background: white; padding: 10px; border-radius: 8px; margin-top: 10px;
+            text-align: center; font-weight: 600; color: var(--primary);
+        }
+        .contact-card .email {
+            background: white; padding: 10px; border-radius: 8px; margin-top: 10px;
+            text-align: center; font-size: 0.9em; word-break: break-all;
+        }
+        .action-buttons { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+        .action-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white; padding: 15px 25px; border: none; border-radius: 12px;
+            font-size: 1em; font-weight: 600; cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(26,35,126,0.3);
+        }
+        .action-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(26,35,126,0.4); }
+        .action-btn.secondary { background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%); }
+        .action-btn.tertiary { background: linear-gradient(135deg, var(--accent) 0%, #ff7043 100%); }
+        .file-list { margin-top: 20px; }
+        .file-category { margin-bottom: 25px; }
+        .file-category h4 {
+            background: var(--primary); color: white; padding: 12px 20px;
+            border-radius: 8px 8px 0 0; margin-bottom: 10px;
+        }
+        .file-list-item {
+            background: #f8f9fa; padding: 12px 20px; border-radius: 8px; margin-bottom: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .file-list-item:hover { background: #e9ecef; }
+        .file-list-item a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .file-list-item .date { color: #777; font-size: 0.85em; }
+        @media (max-width: 768px) {
+            header .container { padding-block: 12px; }
+            nav { position: static; margin-bottom: 0; }
+            nav .container { justify-content: flex-start; flex-wrap: nowrap; gap: 6px; padding-inline: 12px; overflow-x: auto; }
+            nav a { flex: 0 0 auto; padding: 5px 8px; font-size: 0.875rem; }
+            main.container { padding-top: 12px; }
+            [id] { scroll-margin-top: 12px; }
+            .claim-evidence { grid-template-columns: 1fr; }
+            .file-list-item { overflow-wrap: anywhere; }
+            .issue-grid { grid-template-columns: 1fr; }
+            .timeline { padding-left: 30px; }
+            .timeline::before { left: 10px; }
+            .timeline-item::before { left: -30px; }
+        }
+        @media print {
+            nav, .action-section { display: none; }
+            section { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <p class="header-title">Dossier de demande d’intervention</p>
+            <p class="header-address">15 rue des Pins, 33290 Parempuyre</p>
+        </div>
+    </header>
+
+    <nav aria-label="Sommaire du dossier">
+        <div class="container">
+            <a href="#current-issue">La demande</a>
+            <a href="#timeline">Chronologie</a>
+            <a href="#evidence">Pièces justificatives</a>
+            <a href="#contacts">Contacts</a>
+            <a href="#actions">Démarches</a>
+            <a href="#files">Fichiers</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="current-issue" class="claim" aria-labelledby="claim-title">
+            <h1 id="claim-title">Volet roulant bloqué en position basse</h1>
+            <p class="claim-summary">Le volet électrique d’une chambre à l’étage ne remonte plus. La fenêtre reste occultée et le volet ne peut plus être utilisé normalement. Dès 2023, Mètre Carré avait été informé de difficultés sur la commande du volet d’une chambre et sur la descente des volets.</p>
+
+            <p class="claim-request"><strong>Nous demandons à Mètre Carré un rendez-vous sur place</strong> pour constater le blocage, identifier sa cause et proposer une réparation durable. Nous demandons à la CEGC d’examiner la prise en charge au titre de l’assurance dommages-ouvrage au vu du diagnostic et des conséquences sur l’usage des lieux.</p>
+
+            <h2>Pourquoi notre demande d’intervention est fondée</h2>
+            <ol class="claim-evidence">
+                <li>
+                    <h3>Les volets étaient prévus dès la construction</h3>
+                    <p>Le plan d’exécution prévoit des volets roulants électriques dans les chambres de l’étage. La réception date du 21 décembre 2022.</p>
+                    <a href="pieces_jointes/2024-07-30_Sandra_plan-distribution-EXE-10-06-21.pdf">Plan d’exécution</a>
+                    <a href="pieces_jointes/2025-01-14_Sandra_attestation-assurance-dommages-ouvrage_554523.pdf">Attestation dommages-ouvrage</a>
+                </li>
+                <li>
+                    <h3>Le constructeur a donné suite dès janvier 2023</h3>
+                    <p>Le 3 janvier, Julien relance Mètre Carré au sujet de l’interrupteur du volet d’une chambre à l’étage. Le 6 janvier, le constructeur établit la fiche n° 09 pour sa fourniture et sa pose.</p>
+                    <a href="captures_mails/2023-01-03_Julien_a_Sandra_relance-travaux-restants-interrupteur.pdf">Relance du 3 janvier</a>
+                    <a href="pieces_jointes/2023-01-06_Sandra_fiches-intervention_Scan.pdf">Fiche n° 09 du 6 janvier</a>
+                </li>
+                <li>
+                    <h3>Le problème a persisté après le passage du menuisier</h3>
+                    <p>Le 17 mars, Jennifer signale que le problème de descente persiste. Mètre Carré en prend acte le 27 mars. Julien transmet le bordereau le 30 mars. Les échanges retrouvés ne font état d’aucune réparation définitive de ce problème.</p>
+                    <a href="captures_mails/2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.pdf">Signalement du 17 mars</a>
+                    <a href="captures_mails/2023-03-27_Sandra_a_Julien_menuisier-souci-persiste.pdf">Réponse du 27 mars</a>
+                    <a href="captures_mails/2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.pdf">Bordereau transmis le 30 mars</a>
+                </li>
+            </ol>
+
+            <p class="claim-reference">Constructeur <a href="#metre-carre">Mètre Carré / SARL Sud Terrains</a> · Assureur dommages-ouvrage <a href="#cegc">CEGC</a> · Chantier n° 554523</p>
+            <details class="claim-checks">
+                <summary>Points à établir lors de l’examen du dossier</summary>
+                <p>Le constat devra identifier la chambre sur le plan, établir la cause du blocage et déterminer son lien éventuel avec les difficultés signalées en 2023. Le procès-verbal de réception reste à retrouver pour vérifier les réserves. Les échanges d’octobre 2023 relatifs au solde ne mentionnent pas le volet.</p>
+                <p>La prise en charge décennale dépend notamment de la gravité du désordre et de ses effets sur l’usage de l’ouvrage. <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2032">Conditions de la garantie dommages-ouvrage</a></p>
+            </details>
+        </section>
+
+        <!-- Timeline -->
+        <section id="timeline">
+            <h2><span class="icon">📅</span> Chronologie des Événements</h2>
+            <p>Historique complet des signalements, interventions et échanges avec le constructeur. <a href="CHRONOLOGIE.pdf">📄 Voir la chronologie complète en PDF →</a></p>
+
+            <div class="timeline">
+                <div class="timeline-item important">
+                    <div class="date">08/12/2018</div>
+                    <div class="title">Contrat signé</div>
+                    <div class="description">Contrat de construction de maison individuelle signé avec <a href="#metre-carre">Mètre Carré</a> et SARL Sud Terrains.</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">10/06/2021</div>
+                    <div class="title">Plan d'exécution</div>
+                    <div class="description">Plan REZ DE CHAUSSÉE / ÉTAGE envoyé par Sandra. Les chambres de l'étage sont équipées de volets roulants électriques (VRE). <a href="pieces_jointes/2024-07-30_Sandra_plan-distribution-EXE-10-06-21.pdf">📄 Voir le plan →</a></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">17/10/2022</div>
+                    <div class="title">Premier signalement écrit</div>
+                    <div class="description">Jennifer signale par mail : « <em>Les caches des volets roulants sont toujours inchangés nous attendons que le problème soit résolu.</em> » <a href="captures_mails/2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.png">📧 Voir le mail →</a></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">21/12/2022</div>
+                    <div class="title">✅ Réception de l'ouvrage</div>
+                    <div class="description">Date officielle de réception de la maison par <a href="#metre-carre">Mètre Carré</a>. Début de la <strong>garantie décennale (10 ans)</strong> et du <strong>parfait achèvement (1 an)</strong>. <a href="pieces_jointes/2025-01-14_Sandra_attestation-assurance-dommages-ouvrage_554523.pdf">📄 Attestation DO →</a> | <a href="pieces_jointes/2023-10-12_Sandra_courrier-mise-en-demeure_LRAR.pdf">📄 Mise en demeure →</a></div>
+                </div>
+
+                <div class="timeline-item important">
+                    <div class="date">02/01/2023</div>
+                    <div class="title">Note de Jennifer sur le volet et sa commande</div>
+                    <div class="description">Jennifer s’envoie une copie sur son adresse professionnelle. Elle y indique : « <em>Un interrupteur sur le volet d'une chambre</em> » en attente depuis S51/2022. Le volet <em>affiche une erreur de temps à autre sur le panneau de contrôle</em>. <a href="captures_mails/2023-01-02_Jennifer_interrupteur-volet-chambre.png">📧 Voir le mail →</a> | <a href="pieces_jointes/2023-01-02_Jennifer_liste-travaux-restants_metre-carre.pdf">📄 Liste travaux (Point 7 : Interrupteur VR) →</a></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">03/01/2023</div>
+                    <div class="title">Relance de Julien</div>
+                    <div class="description">Julien relance <a href="#sandra-subils">Sandra</a> et <a href="#patrick-catherine">P. Catherine</a> : « <em>toujours en attente... de l'interrupteur de la chambre du haut</em> » (délai dépassé). <a href="captures_mails/2023-01-03_Julien_a_Sandra_relance-travaux-restants-interrupteur.png">📧 Voir le mail →</a></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">06/01/2023</div>
+                    <div class="title">Mètre Carré établit la fiche d’intervention n° 09</div>
+                    <div class="description"><a href="#sandra-subils">Sandra</a> indique avoir relancé le sous-traitant <a href="#nogueira">NOGUEIRA</a> : « <em>fourniture et pose de l'interrupteur du VR de la chambre</em> ». <strong>Fiche n°09</strong> avec délai au 21/01/2023. <a href="captures_mails/2023-01-06_1129_Sandra_a_Julien_NOGUEIRA-interrupteur-VR.png">📧 Mail 11:29 →</a> | <a href="captures_mails/2023-01-06_1616_Sandra_a_Julien_fiches-intervention.png">📧 Mail 16:16 →</a> | <a href="pieces_jointes/2023-01-06_Sandra_fiches-intervention_Scan.pdf">📄 Fiches intervention →</a></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">26/01/2023</div>
+                    <div class="title">Annonce menuisier</div>
+                    <div class="description">Jennifer annonce le passage du menuisier le 30/01 et renvoie au courrier recommandé du 27/12/2022, dont la copie reste à retrouver. <strong>Sans réponse trouvée.</strong> <a href="captures_mails/2023-01-26_Jennifer_a_Sandra_menuisier-courrier-27-12-2022.png">📧 Voir relance →</a></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">31/01/2023</div>
+                    <div class="title">Intervention menuisier</div>
+                    <div class="description">Bordereau d'intervention : « <em>P. intérieur changée. Réglages des portes. Vis changées (baies vitrées)</em> ». <strong>Observations : « VR. Regardé mais reste à [mot illisible] »</strong>. <strong>Aucune mention de l'interrupteur.</strong> <a href="pieces_jointes/2023-03-30_Julien_a_Sandra_bon-intervention-menuisier_IMG_4797.jpg">📷 Voir bordereau →</a> | <a href="pieces_jointes/2023-03-30_bon-intervention-31-01-2023_lisible.png">📷 Version lisible →</a></div>
+                </div>
+
+                <div class="timeline-item important" id="2023-03-17-probleme-non-resolu">
+                    <div class="date">17/03/2023</div>
+                    <div class="title">🔴 Problème toujours présent</div>
+                    <div class="description">Jennifer signale : « <em>Une personne est venue pour la descente des volets roulants mais le problème n'est pas résolu, nous l'avons noté sur la fiche d'intervention.</em> » <strong>Écrit, adressé à Mètre Carré, dans le délai d'un an après réception.</strong> <a href="captures_mails/2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.png">📧 Voir le mail →</a></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">27/03/2023</div>
+                    <div class="title">Sandra prend acte de la persistance du problème</div>
+                    <div class="description"><a href="#sandra-subils">Sandra</a> écrit : « <em>Elle m'informe que le menuisier est bien venu et que le souci persiste, pouvez-vous s'il vous plaît m'en dire plus.</em> » <strong>Réponse 10 jours après le mail de Jennifer.</strong> <a href="captures_mails/2023-03-27_Sandra_a_Julien_menuisier-souci-persiste.png">📧 Voir le mail →</a></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">29/03/2023</div>
+                    <div class="title">Brouillon Jennifer à Julien</div>
+                    <div class="description">Jennifer écrit à Julien : « <em>Je vous joins la fiche d'intervention du menuisier qui stipule que la fermeture des volets a été améliorée mais pas réglée.</em> » <strong>Envoyé à Julien seul (pas à Sandra)</strong>. <a href="captures_mails/2023-03-29_Jennifer_a_Julien_fiche-intervention-menuisier.png">📧 Voir le mail →</a></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">30/03/2023</div>
+                    <div class="title">Envoi du bordereau d'intervention</div>
+                    <div class="description">Julien transmet à Mètre Carré le texte ci-dessus et le bordereau d'intervention du 31/01/2023 (image intégrée). <strong>Aucune réponse ultérieure sur ce point dans les échanges retrouvés.</strong> <a href="captures_mails/2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.png">📧 Voir le mail →</a> | <a href="relances_sans_reponse/05_2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.png">📧 Relance sans réponse →</a></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">12/10/2023</div>
+                    <div class="title">Mise en demeure</div>
+                    <div class="description"><a href="#sandra-subils">Sandra</a> envoie mise en demeure signée par <a href="#romain-sarrat">R. Sarrat</a> : « <em>La réception de votre maison a été prononcée le 21/12/2022</em> » ; réclame 1 770 € consignés. <strong>Le volet n'y figure pas.</strong> <a href="captures_mails/2023-10-12_1437_Sandra_a_Jennifer_mise-en-demeure.png">📧 Voir mail →</a> | <a href="pieces_jointes/2023-10-12_Sandra_courrier-mise-en-demeure_LRAR.pdf">📄 Voir courrier →</a></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="date">13/10/2023</div>
+                    <div class="title">Paiement du solde</div>
+                    <div class="description">Jennifer annonce le virement de la somme restante due ; <a href="#sandra-subils">Sandra</a> promet une confirmation à réception des fonds (non retrouvée). <strong>À noter : le solde a été réglé sans réserve écrite sur le volet dans ces mails.</strong> <a href="captures_mails/2023-10-13_1305_Jennifer_a_Sandra_virement-solde.png">📧 Mail Jennifer →</a></div>
+                </div>
+
+                <div class="timeline-item important">
+                    <div class="date">06/12/2026</div>
+                    <div class="title">🔴 Dossier Actuel</div>
+                    <div class="description">Le volet d’une chambre à l’étage est signalé bloqué en position basse. Un constat sur place est demandé. <a href="CHRONOLOGIE.md">📄 Chronologie complète →</a> | <a href="CHRONOLOGIE.pdf">📄 PDF →</a></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Evidence Section -->
+        <section id="evidence">
+            <h2><span class="icon">📸</span> Preuves Documentaires</h2>
+            <p>Ensemble complet des captures mails, pièces jointes et documents constituant le dossier.</p>
+
+            <h3 id="captures-mails">📧 Captures des Mails - Événements Clés</h3>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="captures_mails/2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.png" alt="Mail 17/10/2022 - Premier signalement caches volets">
+                    <div class="info">
+                        <div class="filename"><a href="captures_mails/2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.png">Premier signalement caches volets</a></div>
+                        <div class="date">17 oct. 2022</div>
+                        <div class="tags">
+                            <span class="tag mail">Mail</span>
+                            <span class="tag important">Premier signalement</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="captures_mails/2023-01-02_Jennifer_interrupteur-volet-chambre.png" alt="Mail 02/01/2023 - Interrupteur volet chambre">
+                    <div class="info">
+                        <div class="filename"><a href="captures_mails/2023-01-02_Jennifer_interrupteur-volet-chambre.png">Signalement interrupteur volet</a></div>
+                        <div class="date">02 janv. 2023</div>
+                        <div class="tags">
+                            <span class="tag mail">Mail</span>
+                            <span class="tag important">Preuve clé</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="captures_mails/2023-01-03_Julien_a_Sandra_relance-travaux-restants-interrupteur.png" alt="Mail 03/01/2023 - Relance Julien">
+                    <div class="info">
+                        <div class="filename"><a href="captures_mails/2023-01-03_Julien_a_Sandra_relance-travaux-restants-interrupteur.png">Relance travaux restants</a></div>
+                        <div class="date">03 janv. 2023</div>
+                        <div class="tags">
+                            <span class="tag mail">Mail</span>
+                            <span class="tag important">Relance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="captures_mails/2023-01-06_1129_Sandra_a_Julien_NOGUEIRA-interrupteur-VR.png" alt="Mail 06/01/2023 - Sandra reconnaît et transmet à NOGUEIRA">
+                    <div class="info">
+                        <div class="filename"><a href="captures_mails/2023-01-06_1129_Sandra_a_Julien_NOGUEIRA-interrupteur-VR.png">Reconnaissance + NOGUEIRA</a></div>
+                        <div class="date">06 janv. 2023</div>
+                        <div class="tags">
+                            <span class="tag mail">Mail</span>
+                            <span class="tag important">Reconnaissance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="captures_mails/2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.png" alt="Mail 17/03/2023 - Problème non résolu">
+                    <div class="info">
+                        <div class="filename"><a href="captures_mails/2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.png">Problème non résolu</a></div>
+                        <div class="date">17 mars 2023</div>
+                        <div class="tags">
+                            <span class="tag mail">Mail</span>
+                            <span class="tag important">Preuve persistante</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="captures_mails/2023-10-12_1437_Sandra_a_Jennifer_mise-en-demeure.png" alt="Mail 12/10/2023 - Mise en demeure">
+                    <div class="info">
+                        <div class="filename"><a href="captures_mails/2023-10-12_1437_Sandra_a_Jennifer_mise-en-demeure.png">Mise en demeure</a></div>
+                        <div class="date">12 oct. 2023</div>
+                        <div class="tags">
+                            <span class="tag mail">Mail</span>
+                            <span class="tag pdf">PDF joint</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px;"><a href="#files">Voir tous les 40 captures mails →</a></p>
+
+            <h3 id="pieces-jointes">📄 Pièces Jointes - Documents Officiels</h3>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <div style="height: 200px; background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 3em;">📄</span>
+                    </div>
+                    <div class="info">
+                        <div class="filename"><a href="pieces_jointes/2025-01-14_Sandra_attestation-assurance-dommages-ouvrage_554523.pdf">Attestation DO CEGC</a></div>
+                        <div class="date">14 janv. 2025</div>
+                        <div class="tags">
+                            <span class="tag pdf">PDF</span>
+                            <span class="tag important">Preuve assurance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="pieces_jointes/2023-03-30_Julien_a_Sandra_bon-intervention-menuisier_IMG_4797.jpg" alt="Bordereau intervention 31/01/2023">
+                    <div class="info">
+                        <div class="filename"><a href="pieces_jointes/2023-03-30_Julien_a_Sandra_bon-intervention-menuisier_IMG_4797.jpg">Bordereau intervention menuisier</a></div>
+                        <div class="date">31 janv. 2023</div>
+                        <div class="tags">
+                            <span class="tag photo">Photo</span>
+                            <span class="tag important">Preuve intervention</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div style="height: 200px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 3em;">📋</span>
+                    </div>
+                    <div class="info">
+                        <div class="filename"><a href="pieces_jointes/2023-01-02_Jennifer_liste-travaux-restants_metre-carre.pdf">Liste travaux restants</a></div>
+                        <div class="date">02 janv. 2023</div>
+                        <div class="tags">
+                            <span class="tag pdf">PDF</span>
+                            <span class="tag important">Point n°7 - Interrupteur VR</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div style="height: 200px; background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 3em;">📄</span>
+                    </div>
+                    <div class="info">
+                        <div class="filename"><a href="pieces_jointes/2023-01-06_Sandra_fiches-intervention_Scan.pdf">Fiches intervention NOGUEIRA</a></div>
+                        <div class="date">06 janv. 2023</div>
+                        <div class="tags">
+                            <span class="tag pdf">PDF</span>
+                            <span class="tag important">Fiche n°09 - Interrupteur</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div style="height: 200px; background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 3em;">🏠</span>
+                    </div>
+                    <div class="info">
+                        <div class="filename"><a href="pieces_jointes/2024-07-30_Sandra_plan-distribution-EXE-10-06-21.pdf">Plan distribution EXE</a></div>
+                        <div class="date">10 juin 2021</div>
+                        <div class="tags">
+                            <span class="tag pdf">PDF</span>
+                            <span class="tag">Chambres étage VRE</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div style="height: 200px; background: linear-gradient(135deg, #f3e5f5 0%, #e8eaf6 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 3em;">⚠️</span>
+                    </div>
+                    <div class="info">
+                        <div class="filename"><a href="pieces_jointes/2023-10-12_Sandra_courrier-mise-en-demeure_LRAR.pdf">Courrier mise en demeure</a></div>
+                        <div class="date">12 oct. 2023</div>
+                        <div class="tags">
+                            <span class="tag pdf">PDF</span>
+                            <span class="tag important">LRAR</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px;"><a href="#files">Voir toutes les 17 pièces jointes →</a></p>
+
+            <h3 id="relances">🔄 Relances Sans Réponse</h3>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="relances_sans_reponse/01_2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.png" alt="Relance 17/10/2022">
+                    <div class="info">
+                        <div class="filename"><a href="relances_sans_reponse/01_2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.png">Caches volets roulants</a></div>
+                        <div class="date">17 oct. 2022</div>
+                        <div class="tags">
+                            <span class="tag mail">Mail</span>
+                            <span class="tag important">1511 jours sans réponse</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="relances_sans_reponse/04_2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.png" alt="Relance 17/03/2023">
+                    <div class="info">
+                        <div class="filename"><a href="relances_sans_reponse/04_2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.png">Problème non résolu</a></div>
+                        <div class="date">17 mars 2023</div>
+                        <div class="tags">
+                            <span class="tag mail">Mail</span>
+                            <span class="tag important">1347 jours sans réponse</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="relances_sans_reponse/05_2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.png" alt="Relance 30/03/2023">
+                    <div class="info">
+                        <div class="filename"><a href="relances_sans_reponse/05_2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.png">Bordereau envoyé</a></div>
+                        <div class="date">30 mars 2023</div>
+                        <div class="tags">
+                            <span class="tag mail">Mail</span>
+                            <span class="tag important">1347 jours sans réponse</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px;"><a href="#files">Voir toutes les 7 relances sans réponse →</a></p>
+        </section>
+
+        <!-- Contacts Section -->
+        <section id="contacts">
+            <h2><span class="icon">📞</span> Contacts & Intervenants</h2>
+            <p>Liste complète des contacts pour le suivi du dossier.</p>
+
+            <h3>🏗️ Constructeur & Responsables</h3>
+            <div class="contact-grid">
+                <div class="contact-card" id="metre-carre">
+                    <h4>Mètre Carré - SARL Sud Terrains</h4>
+                    <div class="info"><strong>Adresse :</strong> Route du Peyre, 47520 Le Passage (d'Agen)</div>
+                    <div class="info"><strong>Tél :</strong> 05 35 55 97 97</div>
+                    <div class="info"><strong>Fax :</strong> 05 35 55 98 26</div>
+                    <div class="info"><strong>RCS :</strong> Agen 492 442 306</div>
+                    <div class="phone">05 35 55 97 97</div>
+                    <div class="email"><a href="mailto:contact@maisons-m2.fr">contact@maisons-m2.fr</a></div>
+                    <div class="email">maisons-m2.fr</div>
+                </div>
+
+                <div class="contact-card" id="sandra-subils">
+                    <h4>Sandra Subils</h4>
+                    <div class="info"><strong>Rôle :</strong> Assistante commerciale</div>
+                    <div class="info"><strong>Suivi :</strong> Dossier 2022-2025</div>
+                    <div class="info"><strong>Voir mails :</strong> <a href="captures_mails/2023-01-06_1129_Sandra_a_Julien_NOGUEIRA-interrupteur-VR.png">Reconnaissance 06/01/2023</a></div>
+                    <div class="email"><a href="mailto:agen@maisons-m2.fr">agen@maisons-m2.fr</a></div>
+                </div>
+
+                <div class="contact-card" id="patrick-catherine">
+                    <h4>Patrick Catherine</h4>
+                    <div class="info"><strong>Rôle :</strong> Responsable technique</div>
+                    <div class="info"><strong>Signataire :</strong> <a href="pieces_jointes/2022-11-25_Sandra_reponse-Catherine-courrier-recommande.pdf">Lettre du 25/11/2022</a></div>
+                    <div class="email"><a href="mailto:responsable.technique@maisons-m2.fr">responsable.technique@maisons-m2.fr</a></div>
+                </div>
+
+                <div class="contact-card" id="romain-sarrat">
+                    <h4>Romain Sarrat</h4>
+                    <div class="info"><strong>Rôle :</strong> Signataire mise en demeure</div>
+                    <div class="info"><strong>Voir :</strong> <a href="pieces_jointes/2023-10-12_Sandra_courrier-mise-en-demeure_LRAR.pdf">Courrier du 12/10/2023</a></div>
+                    <div class="email"><a href="mailto:romain.sarrat@maisons-m2.fr">romain.sarrat@maisons-m2.fr</a></div>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Jonas Parmentier</h4>
+                    <div class="info"><strong>Rôle :</strong> Bureau d'études</div>
+                    <div class="email"><a href="mailto:economiste@maisons-m2.fr">economiste@maisons-m2.fr</a></div>
+                </div>
+            </div>
+
+            <h3>⚡ Sous-traitants</h3>
+            <div class="contact-grid">
+                <div class="contact-card" id="nogueira">
+                    <h4>EURL NOGUEIRA</h4>
+                    <div class="info"><strong>Responsable :</strong> Anthony Nogueira</div>
+                    <div class="info"><strong>Adresse :</strong> 94A route d'Avensan, 33480 Moulis-en-Médoc</div>
+                    <div class="info"><strong>Fiche :</strong> n°09 - <a href="pieces_jointes/2023-01-06_Sandra_fiches-intervention_Scan.pdf">Fourniture et pose interrupteur VR</a></div>
+                    <div class="info"><strong>Délai :</strong> 21/01/2023 (non respecté)</div>
+                    <div class="phone">05 57 88 18 22</div>
+                    <div class="email"><a href="mailto:contact@nogueira.fr">contact@nogueira.fr</a></div>
+                    <div class="email">nogueira.eurl@gmail.com</div>
+                </div>
+
+                <div class="contact-card">
+                    <h4>SARL ACMP33</h4>
+                    <div class="info"><strong>Responsable :</strong> Frédéric Lopez</div>
+                    <div class="info"><strong>Adresse :</strong> 3 chemin de l'Esquiroun, 33610 Cestas</div>
+                    <div class="info"><strong>Fiche :</strong> n°16 - Réglages VR panoramique salon et cuisine</div>
+                    <div class="info"><strong>Délai :</strong> 21/01/2023</div>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Christophe Livet</h4>
+                    <div class="info"><strong>Rôle :</strong> Couverture</div>
+                    <div class="info"><strong>Adresse :</strong> 5 allée des Chevreuils, 33830 Belin-Béliet</div>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Patrice Rufat</h4>
+                    <div class="info"><strong>Rôle :</strong> Carrelage</div>
+                    <div class="info"><strong>Adresse :</strong> 53 rue Caliste Camelle, 33110 Le Bouscat</div>
+                </div>
+            </div>
+
+            <h3 id="cegc">📋 Assureur Dommages Ouvrage</h3>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h4>Compagnie Européenne de Garanties et Cautions (CEGC)</h4>
+                    <div class="info"><strong>Adresse :</strong> 59 avenue Pierre Mendès France, 75013 Paris</div>
+                    <div class="info"><strong>Site :</strong> <a href="http://www.c-garanties.com">www.c-garanties.com</a></div>
+                    <div class="info"><strong>Contrat :</strong> n°02513 / 5001D1021 008158</div>
+                    <div class="info"><strong>Chantier :</strong> n°554523</div>
+                    <div class="info"><strong>ID :</strong> 202401529198</div>
+                    <div class="info"><strong>Attestation :</strong> <a href="pieces_jointes/2025-01-14_Sandra_attestation-assurance-dommages-ouvrage_554523.pdf">Voir document →</a></div>
+                    <div class="phone">+33 (0)1 XX XX XX XX</div>
+                </div>
+            </div>
+
+            <h3>👥 Propriétaires</h3>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h4>Julien Guerrier & Jennifer Guibourdin</h4>
+                    <div class="info"><strong>Adresse :</strong> 15 rue des Pins, 33290 Parempuyre</div>
+                    <div class="email"><a href="mailto:julien-guerrier@live.fr">julien-guerrier@live.fr</a></div>
+                    <div class="email"><a href="mailto:j.guibourdin@live.fr">j.guibourdin@live.fr</a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Actions Section -->
+        <section id="actions">
+            <h2><span class="icon">✅</span> Actions à Entreprendre</h2>
+            <p>Demande de constat sur place et examen du dossier dommages-ouvrage.</p>
+
+            <div class="action-buttons">
+                <button class="action-btn" onclick="showActionDetails('expert')">👷 Demander un diagnostic expert</button>
+                <button class="action-btn secondary" onclick="showActionDetails('assurance')">📋 Déclarer sinistre à CEGC</button>
+                <button class="action-btn secondary" onclick="showActionDetails('constructeur')">📝 Envoyer mise en demeure</button>
+                <button class="action-btn secondary" onclick="showActionDetails('mediation')">⚖️ Saisir médiateur</button>
+                <button class="action-btn tertiary" onclick="showActionDetails('avocat')">⚖️ Consulter avocat</button>
+                <button class="action-btn" onclick="showActionDetails('relance')">📧 Relancer par mail</button>
+            </div>
+
+            <h3>📝 Modèle de demande d’intervention</h3>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-top: 15px; border-left: 4px solid var(--accent);">
+                <p><strong>Objet :</strong> Demande d’intervention pour un volet roulant bloqué (chantier n° 554523)</p>
+                <p><strong>À :</strong> <a href="mailto:agen@maisons-m2.fr">agen@maisons-m2.fr</a>, <a href="mailto:romain.sarrat@maisons-m2.fr">romain.sarrat@maisons-m2.fr</a></p>
+                <p><strong>CC :</strong> julien-guerrier@live.fr, j.guibourdin@live.fr</p>
+                <p><strong>Pièces jointes :</strong> <a href="CHRONOLOGIE.pdf">CHRONOLOGIE.pdf</a>, <a href="pieces_jointes/2023-03-30_Julien_a_Sandra_bon-intervention-menuisier_IMG_4797.jpg">bordereau_intervention.jpg</a>, <a href="pieces_jointes/2025-01-14_Sandra_attestation-assurance-dommages-ouvrage_554523.pdf">attestation_DO.pdf</a></p>
+                <p>---</p>
+                <p>Madame Subils, Monsieur Sarrat,</p>
+                <p>Le volet roulant électrique d’une chambre à l’étage de notre maison, au <strong>15 rue des Pins, 33290 Parempuyre</strong>, est bloqué en position basse et ne remonte plus.</p>
+                <p>Le 3 janvier 2023, nous vous avons relancés au sujet de l’interrupteur d’un volet de l’étage. Vos services ont établi la fiche n° 09 le 6 janvier. Le 17 mars, nous vous avons signalé que le problème de descente des volets persistait après intervention. Votre réponse du 27 mars en prend acte, et nous vous avons transmis le bordereau le 30 mars.</p>
+                <p>Nous vous demandons de nous proposer <strong>sous 15 jours un rendez-vous sur place</strong> pour identifier la cause du blocage actuel, vérifier son lien avec les difficultés déjà signalées et nous indiquer les travaux nécessaires pour rétablir le fonctionnement du volet.</p>
+                <p>À défaut de réponse, nous demanderons à la CEGC d’examiner le dossier au titre de l’assurance dommages-ouvrage (contrat n° 02513 / 5001D1021 008158).</p>
+                <p>Vous trouverez ci-joint la chronologie et les pièces de référence. Merci de nous confirmer la réception de cette demande.</p>
+                <p>Cordialement,</p>
+                <p><strong>Julien Guerrier & Jennifer Guibourdin</strong><br>15 rue des Pins, 33290 Parempuyre<br>julien-guerrier@live.fr | j.guibourdin@live.fr</p>
+            </div>
+
+            <h3>💡 Repères pour l’examen du dossier</h3>
+            <div class="issue-grid">
+                <div class="issue-card" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-left-color: var(--primary);">
+                    <h4>⏰ Délais légaux</h4>
+                    <p class="details">
+                        La période de dix ans à compter de la réception du 21/12/2022 a pour terme le <strong>21/12/2032</strong>. L’application de la garantie dépend du désordre constaté.
+                    </p>
+                </div>
+                <div class="issue-card" style="background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%); border-left-color: var(--success);">
+                    <h4>✅ Pièces à conserver</h4>
+                    <p class="details">
+                        ✓ <a href="pieces_jointes/2025-01-14_Sandra_attestation-assurance-dommages-ouvrage_554523.pdf">Attestation DO</a><br>
+                        ✓ <a href="pieces_jointes/2023-10-12_Sandra_courrier-mise-en-demeure_LRAR.pdf">Mise en demeure</a><br>
+                        ✓ <a href="#captures-mails">Toutes les preuves mails</a><br>
+                        ✓ <a href="#pieces-jointes">Fiches d'intervention</a>
+                    </p>
+                </div>
+                <div class="issue-card" style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-left-color: var(--warning);">
+                    <h4>⚠️ Attention</h4>
+                    <p class="details">
+                        Le point de départ d’un éventuel délai de prescription doit être vérifié à partir des événements et des pièces du dossier.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Files Section -->
+        <section id="files">
+            <h2><span class="icon">📁</span> Liste Complète des Fichiers</h2>
+            <p>Cliquez sur le nom d’un fichier pour le télécharger.</p>
+
+            <div class="file-list">
+                <div class="file-category">
+                    <h4>📧 Captures Mails</h4>
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        <div class="file-list-item">
+                            <a href="captures_mails/2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.pdf" download>2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.png" download>2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2022-11-23_Jennifer_a_Catherine-cc-Sandra_courrier-et-caches-volets.pdf" download>2022-11-23_Jennifer_a_Catherine-cc-Sandra_courrier-et-caches-volets.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2022-11-23_Jennifer_a_Catherine-cc-Sandra_courrier-et-caches-volets.png" download>2022-11-23_Jennifer_a_Catherine-cc-Sandra_courrier-et-caches-volets.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2022-11-25_Sandra_a_Jennifer_reponse-courrier-recommande.pdf" download>2022-11-25_Sandra_a_Jennifer_reponse-courrier-recommande.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2022-11-25_Sandra_a_Jennifer_reponse-courrier-recommande.png" download>2022-11-25_Sandra_a_Jennifer_reponse-courrier-recommande.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2022-12-16_Sandra_a_Jennifer_facture-equipements.pdf" download>2022-12-16_Sandra_a_Jennifer_facture-equipements.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2022-12-16_Sandra_a_Jennifer_facture-equipements.png" download>2022-12-16_Sandra_a_Jennifer_facture-equipements.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2022-12-22_Sandra_a_Jennifer_dossier-conforme-achevement.pdf" download>2022-12-22_Sandra_a_Jennifer_dossier-conforme-achevement.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2022-12-22_Sandra_a_Jennifer_dossier-conforme-achevement.png" download>2022-12-22_Sandra_a_Jennifer_dossier-conforme-achevement.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-01-02_Jennifer_interrupteur-volet-chambre.pdf" download>2023-01-02_Jennifer_interrupteur-volet-chambre.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-01-02_Jennifer_interrupteur-volet-chambre.png" download>2023-01-02_Jennifer_interrupteur-volet-chambre.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-01-03_Julien_a_Sandra_relance-travaux-restants-interrupteur.pdf" download>2023-01-03_Julien_a_Sandra_relance-travaux-restants-interrupteur.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-01-03_Julien_a_Sandra_relance-travaux-restants-interrupteur.png" download>2023-01-03_Julien_a_Sandra_relance-travaux-restants-interrupteur.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-01-06_1129_Sandra_a_Julien_NOGUEIRA-interrupteur-VR.pdf" download>2023-01-06_1129_Sandra_a_Julien_NOGUEIRA-interrupteur-VR.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-01-06_1129_Sandra_a_Julien_NOGUEIRA-interrupteur-VR.png" download>2023-01-06_1129_Sandra_a_Julien_NOGUEIRA-interrupteur-VR.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-01-06_1616_Sandra_a_Julien_fiches-intervention.pdf" download>2023-01-06_1616_Sandra_a_Julien_fiches-intervention.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-01-06_1616_Sandra_a_Julien_fiches-intervention.png" download>2023-01-06_1616_Sandra_a_Julien_fiches-intervention.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-01-26_Jennifer_a_Sandra_menuisier-courrier-27-12-2022.pdf" download>2023-01-26_Jennifer_a_Sandra_menuisier-courrier-27-12-2022.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-01-26_Jennifer_a_Sandra_menuisier-courrier-27-12-2022.png" download>2023-01-26_Jennifer_a_Sandra_menuisier-courrier-27-12-2022.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-17_0803_Julien_a_Sandra_demande-attestation-livraison.pdf" download>2023-03-17_0803_Julien_a_Sandra_demande-attestation-livraison.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-17_0803_Julien_a_Sandra_demande-attestation-livraison.png" download>2023-03-17_0803_Julien_a_Sandra_demande-attestation-livraison.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-17_0933_Sandra_a_Julien_PV-reception.pdf" download>2023-03-17_0933_Sandra_a_Julien_PV-reception.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-17_0933_Sandra_a_Julien_PV-reception.png" download>2023-03-17_0933_Sandra_a_Julien_PV-reception.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.pdf" download>2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.png" download>2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-27_Sandra_a_Julien_menuisier-souci-persiste.pdf" download>2023-03-27_Sandra_a_Julien_menuisier-souci-persiste.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-27_Sandra_a_Julien_menuisier-souci-persiste.png" download>2023-03-27_Sandra_a_Julien_menuisier-souci-persiste.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-29_Jennifer_a_Julien_fiche-intervention-menuisier.pdf" download>2023-03-29_Jennifer_a_Julien_fiche-intervention-menuisier.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-29_Jennifer_a_Julien_fiche-intervention-menuisier.png" download>2023-03-29_Jennifer_a_Julien_fiche-intervention-menuisier.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.pdf" download>2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.png" download>2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-31_Sandra_a_Julien_NOGUEIRA-transmet-demande-RJ45.pdf" download>2023-03-31_Sandra_a_Julien_NOGUEIRA-transmet-demande-RJ45.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-03-31_Sandra_a_Julien_NOGUEIRA-transmet-demande-RJ45.png" download>2023-03-31_Sandra_a_Julien_NOGUEIRA-transmet-demande-RJ45.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-04-19_Sandra_a_Julien_retour-NOGUEIRA-RJ45.pdf" download>2023-04-19_Sandra_a_Julien_retour-NOGUEIRA-RJ45.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-04-19_Sandra_a_Julien_retour-NOGUEIRA-RJ45.png" download>2023-04-19_Sandra_a_Julien_retour-NOGUEIRA-RJ45.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-12_1437_Sandra_a_Jennifer_mise-en-demeure.pdf" download>2023-10-12_1437_Sandra_a_Jennifer_mise-en-demeure.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-12_1437_Sandra_a_Jennifer_mise-en-demeure.png" download>2023-10-12_1437_Sandra_a_Jennifer_mise-en-demeure.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-12_1517_Sandra_a_Julien_reponse-mise-en-demeure.pdf" download>2023-10-12_1517_Sandra_a_Julien_reponse-mise-en-demeure.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-12_1517_Sandra_a_Julien_reponse-mise-en-demeure.png" download>2023-10-12_1517_Sandra_a_Julien_reponse-mise-en-demeure.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-12_1530_Sandra_a_NOGUEIRA_relance-RJ45.pdf" download>2023-10-12_1530_Sandra_a_NOGUEIRA_relance-RJ45.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-12_1530_Sandra_a_NOGUEIRA_relance-RJ45.png" download>2023-10-12_1530_Sandra_a_NOGUEIRA_relance-RJ45.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-12_1633_Sandra_a_Julien_retour-NOGUEIRA-dossier-clos.pdf" download>2023-10-12_1633_Sandra_a_Julien_retour-NOGUEIRA-dossier-clos.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-12_1633_Sandra_a_Julien_retour-NOGUEIRA-dossier-clos.png" download>2023-10-12_1633_Sandra_a_Julien_retour-NOGUEIRA-dossier-clos.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-13_1305_Jennifer_a_Sandra_virement-solde.pdf" download>2023-10-13_1305_Jennifer_a_Sandra_virement-solde.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-13_1305_Jennifer_a_Sandra_virement-solde.png" download>2023-10-13_1305_Jennifer_a_Sandra_virement-solde.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-13_1345_Sandra_a_Jennifer_accuse-virement.pdf" download>2023-10-13_1345_Sandra_a_Jennifer_accuse-virement.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2023-10-13_1345_Sandra_a_Jennifer_accuse-virement.png" download>2023-10-13_1345_Sandra_a_Jennifer_accuse-virement.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2024-07-29_Julien_a_Sandra_chambre-fils-isolation.pdf" download>2024-07-29_Julien_a_Sandra_chambre-fils-isolation.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2024-07-29_Julien_a_Sandra_chambre-fils-isolation.png" download>2024-07-29_Julien_a_Sandra_chambre-fils-isolation.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2024-07-30_Sandra_a_Julien_quelle-chambre.pdf" download>2024-07-30_Sandra_a_Julien_quelle-chambre.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2024-07-30_Sandra_a_Julien_quelle-chambre.png" download>2024-07-30_Sandra_a_Julien_quelle-chambre.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2024-08-02_Julien_a_Sandra_chambre-3-caches-vis.pdf" download>2024-08-02_Julien_a_Sandra_chambre-3-caches-vis.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2024-08-02_Julien_a_Sandra_chambre-3-caches-vis.png" download>2024-08-02_Julien_a_Sandra_chambre-3-caches-vis.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2025-01-14_Sandra_a_Jennifer_attestation-dommages-ouvrage.pdf" download>2025-01-14_Sandra_a_Jennifer_attestation-dommages-ouvrage.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2025-01-14_Sandra_a_Jennifer_attestation-dommages-ouvrage.png" download>2025-01-14_Sandra_a_Jennifer_attestation-dommages-ouvrage.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2025-01-20_Jennifer_a_Sandra_remerciement.pdf" download>2025-01-20_Jennifer_a_Sandra_remerciement.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="captures_mails/2025-01-20_Jennifer_a_Sandra_remerciement.png" download>2025-01-20_Jennifer_a_Sandra_remerciement.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="file-category">
+                    <h4>📄 Pièces Jointes</h4>
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        <div class="file-list-item">
+                            <a href="pieces_jointes/2022-11-25_Sandra_reponse-Catherine-courrier-recommande.pdf" download>2022-11-25_Sandra_reponse-Catherine-courrier-recommande.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="pieces_jointes/2022-12-16_Sandra_facture-equipements-2022-3132.pdf" download>2022-12-16_Sandra_facture-equipements-2022-3132.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="pieces_jointes/2023-01-02_Jennifer_liste-travaux-restants_metre-carre.pdf" download>2023-01-02_Jennifer_liste-travaux-restants_metre-carre.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="pieces_jointes/2023-01-06_Sandra_fiches-intervention_Scan.pdf" download>2023-01-06_Sandra_fiches-intervention_Scan.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="pieces_jointes/2023-03-27_Sandra_attestation-RT-achevement_ML19018717.pdf" download>2023-03-27_Sandra_attestation-RT-achevement_ML19018717.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="pieces_jointes/2023-03-30_Julien_a_Sandra_bon-intervention-menuisier_IMG_4797.jpg" download>2023-03-30_Julien_a_Sandra_bon-intervention-menuisier_IMG_4797.jpg</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="pieces_jointes/2023-03-30_bon-intervention-31-01-2023_lisible.png" download>2023-03-30_bon-intervention-31-01-2023_lisible.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="pieces_jointes/2023-10-12_Sandra_courrier-mise-en-demeure_LRAR.pdf" download>2023-10-12_Sandra_courrier-mise-en-demeure_LRAR.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="pieces_jointes/2024-07-30_Sandra_plan-distribution-EXE-10-06-21.pdf" download>2024-07-30_Sandra_plan-distribution-EXE-10-06-21.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="pieces_jointes/2025-01-14_Sandra_attestation-assurance-dommages-ouvrage_554523.pdf" download>2025-01-14_Sandra_attestation-assurance-dommages-ouvrage_554523.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="file-category">
+                    <h4>🔄 Relances Sans Réponse</h4>
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/01_2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.pdf" download>01_2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/01_2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.png" download>01_2022-10-17_Jennifer_a_Catherine_caches-volets-roulants.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/02_2022-11-23_Jennifer_a_Catherine-cc-Sandra_courrier-et-caches-volets.pdf" download>02_2022-11-23_Jennifer_a_Catherine-cc-Sandra_courrier-et-caches-volets.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/02_2022-11-23_Jennifer_a_Catherine-cc-Sandra_courrier-et-caches-volets.png" download>02_2022-11-23_Jennifer_a_Catherine-cc-Sandra_courrier-et-caches-volets.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/03_2023-01-26_Jennifer_a_Sandra_menuisier-courrier-27-12-2022.pdf" download>03_2023-01-26_Jennifer_a_Sandra_menuisier-courrier-27-12-2022.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/03_2023-01-26_Jennifer_a_Sandra_menuisier-courrier-27-12-2022.png" download>03_2023-01-26_Jennifer_a_Sandra_menuisier-courrier-27-12-2022.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/04_2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.pdf" download>04_2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/04_2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.png" download>04_2023-03-17_1422_Jennifer_a_Sandra_volets-roulants-probleme-non-resolu.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/05_2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.pdf" download>05_2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/05_2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.png" download>05_2023-03-30_Julien_a_Sandra_INFOS-bon-intervention-menuisier.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/06_2024-07-29_Julien_a_Sandra_chambre-fils-isolation.pdf" download>06_2024-07-29_Julien_a_Sandra_chambre-fils-isolation.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/06_2024-07-29_Julien_a_Sandra_chambre-fils-isolation.png" download>06_2024-07-29_Julien_a_Sandra_chambre-fils-isolation.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/07_2024-08-02_Julien_a_Sandra_chambre-3-caches-vis.pdf" download>07_2024-08-02_Julien_a_Sandra_chambre-3-caches-vis.pdf</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                        <div class="file-list-item">
+                            <a href="relances_sans_reponse/07_2024-08-02_Julien_a_Sandra_chambre-3-caches-vis.png" download>07_2024-08-02_Julien_a_Sandra_chambre-3-caches-vis.png</a>
+                            <span class="date">06/12/2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: var(--primary); color: white; text-align: center; padding: 20px; margin-top: 30px;">
+        <p><strong>Dossier Décennale - Volet roulant | 15 rue des Pins, 33290 Parempuyre</strong></p>
+        <p>Constructeur : <a href="#metre-carre" style="color: white;">Mètre Carré</a> / SARL Sud Terrains | Assureur DO : <a href="#cegc" style="color: white;">CEGC</a></p>
+        <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9em;">Dernière mise à jour : 06/12/2026 | <a href="#current-issue" style="color: white;">Retour au sommaire ↑</a></p>
+    </footer>
+
+    <script>
+        function showActionDetails(type) {
+            const actions = {
+                expert: "Contactez un expert en bâtiment pour diagnostiquer le problème des volets.\n\nLe diagnostic peut préciser la cause du blocage, ses conséquences sur la pièce et le lien éventuel avec les difficultés déjà signalées.",
+                assurance: "Déclarez le sinistre à CEGC (assureur DO) :\n\n1. Envoyez un courrier recommandé avec :\n   - Copie du contrat\n   - Photos des défauts\n   - Rapport d'expertise (si disponible)\n   - Chronologie des événements\n   - Preuves des relances\n\n2. Consultez les modalités de déclaration dans votre contrat\n3. Conservez une copie de tout",
+                constructeur: "Envoyez une mise en demeure formelle par LRAR :\n\n✓ Décrivez le blocage actuel et demandez un constat sur place\n✓ Joignez toutes les preuves\n✓ Donnez un délai raisonnable (15-30 jours)\n✓ Précisez que vous saisirez l'assurance DO si pas de réponse\n\nUtilisez le modèle de mail disponible.",
+                mediation: "Si pas de réponse à la mise en demeure :\n\n1. Contactez le médiateur de la construction\n2. Saisissez le tribunal judiciaire\n3. Faites jouer l'assurance DO (CEGC)\n\nLe médiateur est gratuit.",
+                avocat: "Consultez un avocat spécialisé en droit de la construction :\n\n✓ Aide à constituer le dossier\n✓ Peut engager des poursuites\n✓ Négocie avec l'assurance\n\nCoût : ~200-400€/h (peut être pris en charge si vous gagnez)",
+                relance: "Envoyez un mail de relance avec toutes les preuves jointes.\n\nUtilisez le modèle ci-dessus, ou personnalisez-le avec :\n✓ Toutes les dates clés\n✓ Les références des mails précédents\n✓ Les pièces jointes pertinentes\n✓ Un délai clair pour la réponse"
+            };
+            alert(actions[type] || "Action sélectionnée");
+        }
+
+        // Gallery items clickable
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                const img = item.querySelector('img');
+                const a = item.querySelector('.filename a');
+                if (img && img.src && !img.src.startsWith('data:')) {
+                    window.open(img.src, '_blank');
+                } else if (a && a.href) {
+                    window.open(a.href, '_blank');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
